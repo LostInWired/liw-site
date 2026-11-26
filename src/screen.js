@@ -6,7 +6,6 @@ import '@fontsource/ibm-plex-sans/latin-400.css';
 import './screen.css';
 import { setupPage, t, lang } from './common.js';
 import { click } from './sound.js';
-import { WORKS } from './works.js';
 
 const root = document.documentElement;
 const canvas = document.getElementById('field');
@@ -98,7 +97,6 @@ const SHAPES = {
 const sequence = () => [
   [['word', 'LIW'], ['phone'], ['word', t('shape')], ['globe']],
   [['phone']],
-  [['globe']],
   [['tag']],
   [['gear']],
   [['chat']],
@@ -229,8 +227,8 @@ function frame(ms) {
 }
 
 // ---------- управление ----------
-const HASH = ['', '#advantages', '#works', '#price', '#custom', '#faq'];
-const NAMES = ['c0', 'c1', 'cw', 'c2', 'cp', 'c3'];
+const HASH = ['', '#advantages', '#price', '#custom', '#faq'];
+const NAMES = ['c0', 'c1', 'c2', 'cp', 'c3'];
 const noise = document.getElementById('static');
 const panels = [...document.querySelectorAll('.panel')];
 const onChange = () => { if (calm) frame(0); };
@@ -317,14 +315,5 @@ addEventListener('resize', () => {
 });
 
 channel = Math.max(0, HASH.indexOf(location.hash));
-function paintWorks() {
-  document.getElementById('works').replaceChildren(...WORKS.map((work) => {
-    const item = document.createElement('li');
-    const link = Object.assign(document.createElement('a'), { className: 'key', href: work.url, target: '_blank', rel: 'noopener noreferrer', textContent: `${work.title}: ${t('works.open')}` });
-    item.append(link);
-    return item;
-  }));
-  document.getElementById('works-soon').hidden = WORKS.length > 0;
-}
-setupPage(() => { paint(); paintWorks(); if (box) { resize(); onChange(); } });
+setupPage(() => { paint(); if (box) { resize(); onChange(); } });
 document.fonts.load('800 100px "Tektur Variable"', 'LIWВАШСАЙТ').finally(() => { resize(); auto(); requestAnimationFrame(frame); });

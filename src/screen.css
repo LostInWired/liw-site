@@ -78,7 +78,6 @@ h3 { font: 600 17px/1.3 "Tektur Variable", sans-serif; }
 @keyframes static { 0% { opacity: .55; transform: translateY(-8px); } 50% { opacity: .3; transform: translateY(6px); } 100% { opacity: 0; transform: none; } }
 
 #sound[aria-pressed="true"] { border-color: var(--ink); }
-.works { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* ---------- удобство на телефоне ---------- */
 @media (max-width: 900px) {
@@ -100,3 +99,6 @@ h3 { font: 600 17px/1.3 "Tektur Variable", sans-serif; }
 .sections a[aria-current="page"] { background: var(--ink); color: var(--bg); }
 .osd > .brand, .osd > .ch { flex: 1; }
 @media (max-width: 600px) { .osd { padding-inline: 14px; gap: 8px; } .osd > .ch { display: none; } .osd > .brand { flex: 1; } .sections a { padding: 7px 12px; font-size: 13px; } .osd { padding-top: 14px; } }
+
+/* свайп вниз листает каналы, а не обновляет страницу */
+html, body { overscroll-behavior-y: contain; }

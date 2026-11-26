@@ -264,6 +264,8 @@ share.addEventListener('click', async () => {
 // ---------- на телефоне предпросмотр открывается на весь экран ----------
 const preview_ = (open) => document.body.classList.toggle('viewing', open);
 document.getElementById('view').addEventListener('click', () => preview_(true));
+// на узком экране нажатие по маленькому телефону тоже разворачивает его
+mock.addEventListener('click', () => { if (matchMedia('(max-width: 999px)').matches) preview_(true); });
 document.getElementById('close').addEventListener('click', () => preview_(false));
 addEventListener('keydown', (e) => { if (e.key === 'Escape') preview_(false); });
 addEventListener('hashchange', () => { restore(); paint(); });
