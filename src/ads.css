@@ -1,0 +1,12 @@
+.ads { position: relative; z-index: 2; flex: 1; min-height: 0; overflow-y: auto; padding: 0 clamp(14px, 2.5vw, 32px) 28px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.ads__head, #ads-form { max-width: 980px; margin-inline: auto; }
+.ads__head { display: grid; gap: 10px; margin-bottom: 18px; }
+.ads__head h1 { font-size: clamp(30px, 3.4vw, 50px); }
+#ads-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 12px; }
+#ads-form .name { grid-column: auto; }
+#ads-form .wide, .ads__send { grid-column: 1 / -1; }
+#ads-form textarea { width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--key); color: var(--ink); font: 400 17px "IBM Plex Sans"; resize: vertical; }
+.ads__send { display: grid; justify-items: start; gap: 12px; }
+.ads__send .key { min-height: 54px; padding: 0 32px; font-size: 16px; }
+.ads__send p { max-width: 70ch; font-size: 14px; }
+@media (max-width: 900px) { .ads { overflow: visible; } .ads__send .key { justify-self: stretch; } }

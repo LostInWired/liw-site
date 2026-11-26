@@ -19,7 +19,7 @@ const ev = (body, over) => Object.assign({
   body: typeof body === 'string' ? body : JSON.stringify(body)
 }, over || {});
 
-const good = { name: 'Алия', phone: '8 (777) 123-45-67', choice: 'barber', consent: true };
+const good = { name: 'Алия', phone: '8 (777) 123-45-67', choice: 'landing', consent: true };
 const tests = [];
 const test = (n, f) => tests.push([n, f]);
 const status = async (e) => (await lead.handler(e)).statusCode;
@@ -28,10 +28,9 @@ test('нормальная заявка уходит в Telegram', async () => {
   sent.length = 0;
   assert.strictEqual(await status(ev(good)), 200);
   assert.strictEqual(sent.length, 1);
-  assert.ok(sent[0].body.text.includes('Шаблон: барбершоп') && sent[0].body.text.includes('+7 777 123 45 67'));
+  assert.ok(sent[0].body.text.includes('Сайт из одной страницы') && sent[0].body.text.includes('+7 777 123 45 67'));
 });
-test('собственный сайт принимается', async () => assert.strictEqual(await status(ev({ ...good, choice: 'custom' })), 200));
-for (const c of ['auto', 'beauty', 'fitness']) test(`шаблон ${c} принимается`, async () => assert.strictEqual(await status(ev({ ...good, choice: c })), 200));
+for (const c of ['unsure', 'multi', 'app']) test(`вариант ${c} принимается`, async () => assert.strictEqual(await status(ev({ ...good, choice: c })), 200));
 test('неизвестный выбор отклоняется', async () => assert.strictEqual(await status(ev({ ...good, choice: 'hack' })), 400));
 test('без согласия отклоняется', async () => assert.strictEqual(await status(ev({ ...good, consent: false })), 400));
 test('без имени отклоняется', async () => assert.strictEqual(await status(ev({ ...good, name: '  ' })), 400));

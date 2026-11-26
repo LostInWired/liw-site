@@ -1,0 +1,343 @@
+/* конструктор внутри «устройства» */
+.page-build .device { height: 100vh; height: 100dvh; }
+.page-build .screen { display: flex; flex-direction: column; overflow: hidden; }
+.page-build .osd { position: static; pointer-events: auto; }
+.builder { position: relative; z-index: 2; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; overflow-y: auto; padding: 0 clamp(14px, 2.5vw, 32px) 24px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.builder__head h1 { font-size: clamp(30px, 3.4vw, 50px); }
+.builder__head p { margin-top: 8px; color: var(--dim); }
+.builder__opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; align-content: start; }
+.name, fieldset, .own { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 14px; animation: on .6s cubic-bezier(.2,.8,.2,1) both; }
+.name { display: grid; gap: 10px; grid-column: 1 / -1; font: 600 17px "Tektur Variable"; }
+.name input { width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--key); color: var(--ink); font: 400 17px "IBM Plex Sans"; }
+fieldset legend { float: left; width: 100%; margin-bottom: 12px; font: 600 17px "Tektur Variable"; }
+fieldset legend + div { clear: both; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip, .card, .pal { position: relative; cursor: pointer; }
+.chip input, .card input, .pal input { position: absolute; opacity: 0; }
+.chip span { display: flex; flex-direction: column; padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--key); line-height: 1.3; transition: background-color .2s, color .2s, border-color .2s, transform .2s; }
+.chip b, .card b { font-weight: 400; font-size: 15px; }
+.chip em, .card em { font-style: normal; font-size: 12px; opacity: .65; }
+.chip:hover span, .card:hover span { transform: translateY(-2px); border-color: var(--ink); }
+.chip input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+input:focus-visible + span { outline: 2px solid #38e1ff; outline-offset: 2px; }
+.f-geo b { font-family: "Geologica Variable"; } .f-serif b { font-family: "Cormorant Variable"; font-size: 19px; } .f-wide b { font-family: "Unbounded Variable"; font-size: 12px; } .f-round b { font-family: "Rubik Variable"; }
+.sh-sharp span { border-radius: 0; } .sh-pill span { border-radius: 99px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.card span { display: grid; gap: 8px; height: 100%; padding: 8px 8px 10px; border: 1px solid var(--line); border-radius: 18px; text-align: center; transition: transform .25s var(--ease), border-color .25s; }
+.card input:checked + span { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.card i { height: 62px; border-radius: 12px; }
+.card--minimal i { background: linear-gradient(#111 0 0) 12px 14px / 55% 8px no-repeat, linear-gradient(#bbb 0 0) 12px 30px / 40% 5px no-repeat, #f4f4f2; }
+.card--bold i { background: radial-gradient(circle at 75% 30%, #ffe14a 0 18px, transparent 19px), linear-gradient(135deg, #ff3d6e, #ff8a00); }
+.card--dark i { background: radial-gradient(circle at 70% 60%, #4a5cff, transparent 55%), #14141c; }
+.card--soft i { background: radial-gradient(circle at 20% 30%, #ffd3e2, transparent 60%), radial-gradient(circle at 80% 70%, #cfe3ff, transparent 60%), #fff6ee; }
+.card--glass i { background: linear-gradient(rgba(255,255,255,.55) 0 0) center / 70% 55% no-repeat, linear-gradient(135deg, #6ee7d8, #8a7bff, #ff9ac2); }
+.card--mag i { background: linear-gradient(#111 0 0) 10px 8px / 30% 46px no-repeat, linear-gradient(#111 0 0) 48% 10px / 45% 4px no-repeat, linear-gradient(#111 0 0) 48% 22px / 45% 4px no-repeat, #efe9df; }
+.pals { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.pal span { display: grid; grid-template-rows: 2fr 1fr 1fr; overflow: hidden; aspect-ratio: 1; border-radius: 14px; transition: transform .25s var(--ease); }
+.pal:hover span { transform: scale(1.1) rotate(-3deg); }
+.pal input:checked + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pal i:nth-child(1) { background: var(--a); } .pal i:nth-child(2) { background: var(--b); } .pal i:nth-child(3) { background: var(--bg); }
+.own { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; }
+.own input { width: 64px; height: 44px; border: 0; background: none; cursor: pointer; }
+
+.pal--tangerine, .mock[data-pal="tangerine"] { --a: #ff5a1f; --b: #ffc24b; --bg: #fff7ef; --fg: #25140c; }
+.pal--ocean, .mock[data-pal="ocean"] { --a: #1466d6; --b: #53c7e8; --bg: #eef7ff; --fg: #08203f; }
+.pal--forest, .mock[data-pal="forest"] { --a: #1f6b4a; --b: #a8c66c; --bg: #f1f6ec; --fg: #12291d; }
+.pal--berry, .mock[data-pal="berry"] { --a: #b81d5b; --b: #f27ba5; --bg: #fff0f5; --fg: #3b0a1f; }
+.pal--mono, .mock[data-pal="mono"] { --a: #222226; --b: #9a9aa2; --bg: #f5f5f5; --fg: #111114; }
+.pal--sand, .mock[data-pal="sand"] { --a: #8a6240; --b: #d9b98f; --bg: #f7efe3; --fg: #2e2115; }
+.pal--night, .mock[data-pal="night"] { --a: #7c6cff; --b: #2fe0c2; --bg: #12121c; --fg: #f1f1ff; }
+.pal--candy, .mock[data-pal="candy"] { --a: #ff4fa0; --b: #7ad7ff; --bg: #fff5fd; --fg: #35123a; }
+.pal--mint, .mock[data-pal="mint"] { --a: #0fa58a; --b: #b6efd9; --bg: #f0fffa; --fg: #07302a; }
+.pal--royal, .mock[data-pal="royal"] { --a: #3a2bbf; --b: #f0b429; --bg: #f4f2ff; --fg: #150f4a; }
+.pal--coffee, .mock[data-pal="coffee"] { --a: #5b3425; --b: #c98d5d; --bg: #f6ece4; --fg: #26140d; }
+.pal--sky, .mock[data-pal="sky"] { --a: #2f8cff; --b: #ffd84d; --bg: #fbfdff; --fg: #10233f; }
+
+.builder__side { display: grid; gap: var(--gap); align-content: start; justify-items: center; }
+.mock { --rad: 16px; width: min(100%, 320px); height: 560px; padding: 9px; border-radius: 46px; background: #333a45; }
+.mock__s { position: relative; display: flex; flex-direction: column; gap: 14px; height: 100%; overflow-y: auto; scrollbar-width: none; padding: 22px 14px; border-radius: 38px; background: var(--bg); color: var(--fg); font-size: 12px; transition: background-color .5s, color .5s; }
+.mock__s > * { flex: none; }
+.mock[data-shape="sharp"] { --rad: 0px; } .mock[data-shape="pill"] { --rad: 28px; }
+.mock[data-font="onest"] .mock__s { font-family: "Onest Variable"; } .mock[data-font="geo"] .mock__s { font-family: "Geologica Variable"; } .mock[data-font="serif"] .mock__s { font-family: "Cormorant Variable"; font-size: 15px; } .mock[data-font="wide"] .mock__s { font-family: "Unbounded Variable"; font-size: 10px; } .mock[data-font="round"] .mock__s { font-family: "Rubik Variable"; }
+.v-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.v-top b { font-size: 1.5em; line-height: 1.1; overflow-wrap: anywhere; } .v-top small { white-space: nowrap; opacity: .7; }
+.mock i { display: block; font-style: normal; border-radius: min(var(--rad), 14px); background: color-mix(in srgb, var(--fg) 12%, transparent); }
+.v-menu { display: flex; gap: 6px; } .v-menu i { flex: 1; height: 14px; }
+.v-cover { display: grid; align-content: end; justify-items: start; gap: 10px; min-height: 170px; padding: 16px; border-radius: var(--rad); background: linear-gradient(135deg, var(--a), var(--b)); color: #fff; }
+.v-cover strong { font-family: inherit; font-size: 2.1em; line-height: 1.05; }
+.v-cover span { padding: 9px 16px; border-radius: var(--rad); background: #fff; color: #111; font-weight: 700; }
+.mock h4 { margin-bottom: 8px; font-size: 1.15em; }
+.v-rows { display: grid; gap: 6px; } .v-rows i { height: 28px; }
+.v-grid3, .v-grid2, .v-slots, .v-team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.v-grid3 i { aspect-ratio: 1; background: linear-gradient(150deg, var(--b), var(--a)) !important; }
+.v-grid2 { grid-template-columns: 1fr 1fr; } .v-grid2 i { height: 76px; border-bottom: 18px solid color-mix(in srgb, var(--a) 70%, transparent); }
+.v-slots, .v-team { grid-template-columns: repeat(4, 1fr); } .v-slots i { padding: 8px 0; text-align: center; } .v-slots i:nth-child(3) { background: var(--a); color: #fff; }
+.v-team i { aspect-ratio: 1; border-radius: 50% !important; background: var(--b) !important; }
+.v-quote { display: grid; gap: 6px; } .v-quote i { height: 12px; } .v-quote i:first-child { width: 40%; background: var(--b); } .v-quote i:last-child { width: 70%; }
+.mock .v-promo i { height: 62px; background: repeating-linear-gradient(45deg, var(--b) 0 12px, var(--a) 12px 24px); }
+.mock .v-map i { height: 90px; background: radial-gradient(circle at 50% 50%, var(--a) 0 9px, transparent 10px), repeating-linear-gradient(35deg, transparent 0 18px, color-mix(in srgb, var(--fg) 18%, transparent) 18px 21px), repeating-linear-gradient(120deg, transparent 0 30px, color-mix(in srgb, var(--fg) 14%, transparent) 30px 33px); }
+.mock .v-range i { height: 10px; background: linear-gradient(90deg, var(--a) 62%, color-mix(in srgb, var(--fg) 14%, transparent) 62%); }
+.v-cart { display: grid; gap: 6px; } .v-cart i { height: 34px; } .v-cart i:last-child { background: var(--a); }
+.v-bars { display: flex; align-items: end; gap: 5px; height: 70px; } .mock .v-bars i { flex: 1; height: 40%; background: var(--a); } .mock .v-bars i:nth-child(2n) { height: 70%; } .mock .v-bars i:nth-child(3n) { height: 100%; background: var(--b); }
+
+
+.mock[data-style="bold"] .v-cover strong, .mock[data-style="bold"] h4 { font-weight: 900; text-transform: uppercase; }
+.mock[data-style="dark"] .mock__s { background: #101016; color: #f2f2f6; }
+.mock[data-style="soft"] .v-block { padding: 12px; border-radius: var(--rad); background: color-mix(in srgb, #fff 65%, var(--bg)); box-shadow: 0 10px 22px -14px rgba(0,0,0,.4); color: #222; }
+.mock[data-style="glass"] .mock__s { background: linear-gradient(160deg, var(--a), var(--b)); color: #fff; } .mock[data-style="glass"] .v-block, .mock[data-style="glass"] .v-cover { padding: 12px; border-radius: var(--rad); background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45); }
+.mock[data-style="mag"] .v-block { padding-top: 10px; border-top: 2px solid var(--fg); } .mock[data-style="mag"] .v-cover strong { font-family: "Cormorant Variable"; font-style: italic; }
+.mock[data-anim="smooth"] .v-block, .mock[data-anim="smooth"] .v-cover { animation: up .6s var(--ease) both; }
+.mock[data-anim="wow"] .v-cover { background-size: 250% 250%; animation: flow 4s ease-in-out infinite alternate; } .mock[data-anim="wow"] .v-block { animation: swing 3.5s ease-in-out infinite alternate; }
+@keyframes up { from { opacity: 0; transform: translateY(18px); } }
+@keyframes flow { to { background-position: 100% 100%; } }
+@keyframes swing { to { transform: translateY(-5px) scale(1.025); } }
+
+.under { display: none; }
+.builder__side { display: grid; gap: 12px; align-content: start; justify-items: center; }
+.total { display: grid; gap: 8px; width: 100%; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--case); }
+.total div span { font-size: 13px; color: var(--dim); }
+.total output { display: block; font: 700 clamp(30px, 3vw, 44px)/1.1 "Tektur Variable"; }
+.total p { font-size: 12px; color: var(--dim); }
+.btn { display: grid; place-items: center; min-height: 46px; border-radius: 10px; background: var(--ink); color: var(--bg); font: 700 14px "Tektur Variable"; text-decoration: none; }
+.reset { justify-self: start; border: 0; background: none; color: inherit; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+@media (min-width: 1000px) {
+  .builder { grid-template-columns: minmax(0, 1fr) 330px; }
+  .builder__head { grid-column: 1 / -1; }
+  .builder__side { position: sticky; top: 0; align-self: start; height: calc(100dvh - 160px); min-height: 380px; grid-template-rows: minmax(0, 1fr) auto; }
+  .mock { height: 100%; max-height: 620px; min-height: 0; }
+}
+@media (max-width: 999px) {
+  .builder__side { display: contents; }
+  .mock { justify-self: center; }
+  .total { position: sticky; bottom: 0; z-index: 5; }
+  .total p { display: none; }
+}
+@media (max-width: 900px) {
+  .page-build .device { height: auto; }
+  .page-build .screen { overflow: clip; }
+  .builder { overflow: visible; }
+  .page-build .deck { position: static; }
+}
+@media (max-width: 480px) { .cards { grid-template-columns: 1fr 1fr; } .pals { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1000px) and (max-height: 760px) { .total p { display: none; } .total { padding: 10px 14px; gap: 6px; } }
+/* телефон и цена занимают всю высоту справа, чтобы кнопка отправки всегда была видна */
+@media (min-width: 1000px) {
+  .builder__head, .builder__opts { grid-column: 1; }
+  .builder__side { grid-column: 2; grid-row: 1 / span 2; height: calc(100dvh - 170px); }
+}
+
+/* ---------- вкладки и новые настройки ---------- */
+[hidden] { display: none !important; }
+.builder__opts { display: flex; flex-direction: column; gap: 12px; min-width: 0; scroll-margin-top: 10px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs button { flex: 1 1 auto; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--key); color: var(--ink); font: 600 14px "Tektur Variable"; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.tab { display: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; align-content: start; }
+.tab.on { display: grid; }
+.tab .name, .tab .wide { grid-column: 1 / -1; }
+.next { align-self: flex-start; }
+.cards { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+.card, .card span, .chip { min-width: 0; max-width: 100%; }
+.card b, .chip b { overflow-wrap: anywhere; }
+.colorbox { clear: both; display: grid; gap: 10px; }
+.sub { font-size: 13px; color: var(--dim); }
+.pals { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); }
+.dots { display: flex; flex-wrap: wrap; gap: 10px; }
+.dot { width: 34px; height: 34px; border: 2px solid var(--line); border-radius: 50%; cursor: pointer; transition: transform .2s; }
+.dot:hover { transform: scale(1.15); }
+.dot--0 { background: #ff5a1f; } .dot--1 { background: #e0245e; } .dot--2 { background: #8b3dff; } .dot--3 { background: #2563eb; } .dot--4 { background: #0ea5a4; }
+.dot--5 { background: #16a34a; } .dot--6 { background: #eab308; } .dot--7 { background: #111; } .dot--8 { background: #ec4899; } .dot--9 { background: #7c4a2d; }
+.picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.pick { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.pick input { width: 48px; height: 32px; border: 0; background: none; cursor: pointer; }
+.pal--plum, .mock[data-pal="plum"] { --a: #7b2d8e; --b: #e58bd0; --bg: #fbf0fc; --fg: #2d0b35; }
+.pal--lime, .mock[data-pal="lime"] { --a: #4d7c0f; --b: #bef264; --bg: #f8fee7; --fg: #1a2e05; }
+.pal--crimson, .mock[data-pal="crimson"] { --a: #c1121f; --b: #ff8a65; --bg: #fff3f0; --fg: #33040a; }
+.pal--graphite, .mock[data-pal="graphite"] { --a: #38bdf8; --b: #64748b; --bg: #1c1f24; --fg: #eef2f7; }
+.pal--lavender, .mock[data-pal="lavender"] { --a: #6d5bd0; --b: #c4b5fd; --bg: #f7f5ff; --fg: #221b4d; }
+.pal--amber, .mock[data-pal="amber"] { --a: #b45309; --b: #fcd34d; --bg: #fffaeb; --fg: #2f1c02; }
+
+/* значки у вариантов */
+.ic { display: block; width: 64px; height: 34px; margin-bottom: 6px; border-radius: 6px; background: color-mix(in srgb, currentColor 14%, transparent); }
+.ic-size-s, .ic-size-m, .ic-size-l { background: linear-gradient(currentColor 0 0) center / 70% 4px no-repeat color-mix(in srgb, currentColor 14%, transparent); }
+.ic-size-m { background-size: 76% 10px; } .ic-size-l { background-size: 82% 18px; }
+.ic-head-simple { background: linear-gradient(currentColor 0 0) 6px 6px / 22px 5px no-repeat color-mix(in srgb, currentColor 14%, transparent); }
+.ic-head-center { background: linear-gradient(currentColor 0 0) center 6px / 26px 5px no-repeat color-mix(in srgb, currentColor 14%, transparent); }
+.ic-head-cta { background: linear-gradient(currentColor 0 0) 6px 6px / 18px 5px no-repeat, linear-gradient(currentColor 0 0) 44px 5px / 14px 7px no-repeat color-mix(in srgb, currentColor 14%, transparent); }
+.ic-hero-cover { background: linear-gradient(currentColor 0 0) 8px 20px / 30px 5px no-repeat color-mix(in srgb, currentColor 30%, transparent); }
+.ic-hero-split { background: linear-gradient(currentColor 0 0) 6px 12px / 22px 5px no-repeat, linear-gradient(currentColor 0 0) 6px 21px / 16px 4px no-repeat, linear-gradient(currentColor 0 0) 36px 5px / 22px 24px no-repeat color-mix(in srgb, currentColor 14%, transparent); }
+.ic-hero-center { background: linear-gradient(currentColor 0 0) center 10px / 32px 5px no-repeat, linear-gradient(currentColor 0 0) center 20px / 18px 6px no-repeat color-mix(in srgb, currentColor 14%, transparent); }
+.ic-hero-photo { background: linear-gradient(160deg, transparent 50%, currentColor 50% 100%) color-mix(in srgb, currentColor 30%, transparent); }
+.ic-btn-fill, .ic-btn-line, .ic-btn-grad, .ic-btn-shadow { height: 20px; border-radius: 99px; background: currentColor; }
+.ic-btn-line { background: none; border: 2px solid currentColor; } .ic-btn-grad { background: linear-gradient(90deg, currentColor, transparent); } .ic-btn-shadow { box-shadow: 4px 4px 0 color-mix(in srgb, currentColor 40%, transparent); }
+.ic-cards-grid, .ic-cards-list, .ic-cards-slider { background: conic-gradient(from 90deg at 3px 3px, currentColor 270deg, transparent 0) 0 0 / 22px 17px; }
+.ic-cards-list { background: repeating-linear-gradient(currentColor 0 7px, transparent 7px 11px); }
+.ic-cards-slider { background: repeating-linear-gradient(90deg, currentColor 0 24px, transparent 24px 29px); }
+.ic-photo-rect, .ic-photo-round, .ic-photo-arch { width: 34px; border-radius: 2px; background: currentColor; }
+.ic-photo-round { border-radius: 50%; } .ic-photo-arch { border-radius: 99px 99px 2px 2px; }
+.ic-bg-grad { background: linear-gradient(135deg, currentColor, transparent); }
+.ic-bg-dots { background: radial-gradient(currentColor 1.5px, transparent 2px) 0 0 / 9px 9px; }
+.ic-bg-grid { background: linear-gradient(currentColor 1px, transparent 1px) 0 0 / 9px 9px, linear-gradient(90deg, currentColor 1px, transparent 1px) 0 0 / 9px 9px; }
+.ic-bg-lines { background: repeating-linear-gradient(45deg, currentColor 0 2px, transparent 2px 8px); }
+.ic-contact-wa, .ic-contact-call, .ic-contact-ig, .ic-contact-2gis { display: none; }
+
+/* ---------- предпросмотр: всё остаётся внутри телефона ---------- */
+.mock { overflow: hidden; }
+.mock__s { overflow-x: hidden; overflow-wrap: anywhere; }
+.mock__s > * { min-width: 0; max-width: 100%; }
+.mock[data-anim="wow"] .v-block { animation-name: bob; }
+@keyframes bob { to { transform: translateY(-5px); } }
+.mock .v-top { flex-wrap: wrap; }
+.mock[data-head="center"] .v-top { flex-direction: column; text-align: center; }
+.v-top em { font-style: normal; padding: 5px 10px; font-weight: 700; }
+.mock .v-btn { border-radius: var(--rad); background: var(--a); color: #fff; border: 2px solid var(--a); font-weight: 700; }
+.mock .v-cover .v-btn { background: #fff; border-color: #fff; color: #111; }
+.mock[data-style="minimal"] .v-cover .v-btn { background: var(--a); border-color: var(--a); color: #fff; }
+.mock[data-btn="line"] .v-btn.v-btn { background: transparent; border-color: currentColor; color: inherit; }
+.mock[data-btn="grad"] .v-btn.v-btn { background: linear-gradient(90deg, var(--a), var(--b)); border-color: transparent; color: #fff; }
+.mock[data-btn="shadow"] .v-btn.v-btn { box-shadow: 4px 4px 0 rgba(0,0,0,.45); }
+.mock[data-cards="list"] .v-grid2, .mock[data-cards="list"] .v-grid3 { grid-template-columns: 1fr; }
+.mock[data-cards="list"] .v-grid3 i { aspect-ratio: 4 / 1; }
+.mock[data-cards="slider"] .v-grid2, .mock[data-cards="slider"] .v-grid3 { display: flex; overflow: hidden; }
+.mock[data-cards="slider"] .v-grid2 i, .mock[data-cards="slider"] .v-grid3 i { flex: 0 0 44%; }
+.mock[data-photo="round"] .v-grid3 i, .mock[data-photo="round"] .v-pic { border-radius: 50% !important; }
+.mock[data-photo="arch"] .v-grid3 i, .mock[data-photo="arch"] .v-pic { border-radius: 99px 99px 6px 6px !important; }
+.mock[data-photo="rect"] .v-grid3 i, .mock[data-photo="rect"] .v-pic { border-radius: 4px !important; }
+.mock[data-own] .mock__s { background-color: var(--bg); color: var(--fg); }
+.v-video { position: relative; } .mock .v-video i { height: 110px; background: linear-gradient(135deg, var(--a), var(--b)); clip-path: inset(0 round 12px); }
+.v-video::after { content: ""; position: absolute; left: 46%; top: 40px; border-left: 24px solid #fff; border-block: 15px solid transparent; }
+.v-contacts { position: sticky; bottom: -8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.v-contacts span { padding: 7px 10px; }
+@media (min-width: 1000px) { .builder__opts { grid-column: 1; } }
+
+/* вкладки всегда на одном месте: строки сетки не растягиваются под телефон справа */
+.view, .close { display: none; }
+@media (min-width: 1000px) { .builder { grid-template-rows: auto 1fr; align-content: stretch; } .builder__opts { align-self: start; } }
+.tabs button { flex: 1 1 0; }
+
+@media (max-width: 999px) {
+  .tabs { position: sticky; top: 0; z-index: 6; flex-wrap: nowrap; gap: 4px; padding: 8px 0; background: var(--bg); }
+  .tabs button { min-width: 0; padding: 0 4px; font-size: 12px; }
+  .tabs button:last-child { flex-grow: 1.5; }
+  .next { align-self: stretch; min-height: 50px; }
+  .chip span { min-height: 46px; justify-content: center; }
+  .total { grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 10px 12px max(10px, env(safe-area-inset-bottom)); box-shadow: 0 -12px 24px -8px rgba(0,0,0,.5); }
+  .total div { grid-column: 1; grid-row: 1; }
+  .total output { font-size: 28px; }
+  .view { display: inline-grid; grid-column: 2; grid-row: 1; }
+  .total .btn, .total .reset { grid-column: 1 / -1; }
+  .total .reset { justify-self: center; }
+  /* предпросмотр по кнопке */
+  .mock { display: none; }
+  body.viewing .mock { display: block; position: fixed; z-index: 90; left: 50%; top: 66px; translate: -50% 0; width: min(92vw, 380px); height: calc(100dvh - 80px); max-height: none; box-shadow: 0 0 0 100vmax rgba(3,5,8,.92); animation: on .35s ease both; }
+  body.viewing .close { display: inline-grid; position: fixed; z-index: 91; right: 14px; top: 12px; }
+  body.viewing .total { z-index: 1; }
+}
+@media (max-width: 999px) { body.viewing .screen { overflow: visible; } body.viewing .builder { position: static; } body.viewing .glass, body.viewing .deck { visibility: hidden; } }
+
+/* ---------- размер заголовков: один множитель на всё ---------- */
+.mock { --k: 1; }
+.mock[data-size="s"] { --k: .72; }
+.mock[data-size="l"] { --k: 1.45; }
+.mock .v-cover strong { font-size: calc(26px * var(--k)); line-height: 1.05; overflow-wrap: anywhere; hyphens: auto; }
+.mock .v-top b { font-size: calc(17px * var(--k)); }
+.mock h4 { font-size: calc(14px * var(--k)); }
+.mock[data-font="wide"] { --f: .72; } .mock[data-font="mono"] { --f: .82; } .mock[data-font="hand"] { --f: 1.25; }
+.mock[data-font] .v-cover strong { zoom: var(--f, 1); }
+
+/* ---------- шрифты ---------- */
+.f-mont b, .mock[data-font="mont"] .mock__s { font-family: "Montserrat Variable"; }
+.f-play b, .mock[data-font="play"] .mock__s { font-family: "Playfair Display Variable"; }
+.f-oswald b, .mock[data-font="oswald"] .mock__s { font-family: "Oswald Variable"; }
+.f-comfort b, .mock[data-font="comfort"] .mock__s { font-family: "Comfortaa Variable"; }
+.f-hand b, .mock[data-font="hand"] .mock__s { font-family: "Caveat Variable"; }
+.f-mono b, .mock[data-font="mono"] .mock__s { font-family: "JetBrains Mono Variable"; }
+.f-lora b, .mock[data-font="lora"] .mock__s { font-family: "Lora Variable"; }
+.f-hand b { font-size: 20px; }
+.mock[data-font="hand"] .mock__s { font-size: 16px; }
+.mock[data-font="mono"] .mock__s { font-size: 11px; }
+
+/* ---------- первый экран: «фото» нарисовано горами и солнцем ---------- */
+.mock { --photo: radial-gradient(circle at 74% 26%, #fff6d5 0 9%, transparent 9.5%),
+  linear-gradient(155deg, transparent 62%, color-mix(in srgb, var(--a) 55%, #000) 62.5%),
+  linear-gradient(205deg, transparent 56%, var(--a) 56.5%),
+  linear-gradient(var(--b), color-mix(in srgb, var(--b) 40%, #fff)); }
+.mock .v-cover { grid-template-columns: minmax(0, 1fr); align-content: end; justify-items: start; min-height: 190px; padding: 18px; }
+.mock .v-pic { display: block; justify-self: stretch; height: 130px; background: var(--photo); }
+.mock[data-hero="split"] .v-cover { background: none; color: inherit; padding: 0; min-height: 0; border: 0; }
+.mock[data-hero="split"] .v-cover .v-btn, .mock[data-style="minimal"][data-hero] .v-cover .v-btn { background: var(--a); border-color: var(--a); color: #fff; }
+.mock[data-hero="center"] .v-cover { align-content: center; justify-items: center; min-height: 300px; text-align: center; }
+.mock[data-hero="photo"] .v-cover { min-height: 400px; background: linear-gradient(transparent 35%, rgba(0,0,0,.75)), var(--photo); color: #fff; border: 0; }
+.mock[data-hero="photo"] .v-cover .v-btn { background: #fff; border-color: #fff; color: #111; }
+.mock[data-style="minimal"][data-hero="cover"] .v-cover, .mock[data-style="minimal"][data-hero="center"] .v-cover { background: color-mix(in srgb, var(--fg) 5%, transparent); color: var(--fg); }
+
+/* ---------- новые стили ---------- */
+.card--neon i { background: linear-gradient(#39ffd0 0 0) 12px 40px / 60% 3px no-repeat, linear-gradient(#ff3df2 0 0) 12px 20px / 40% 8px no-repeat, #0b0620; }
+.card--retro i { background: repeating-linear-gradient(180deg, #e76f51 0 12px, #f4a261 12px 24px, #e9c46a 24px 36px, #f6ead2 36px 62px); }
+.card--nature i { background: radial-gradient(circle at 25% 80%, #3f6b3a 0 28px, transparent 29px), radial-gradient(circle at 75% 90%, #6f9a4d 0 34px, transparent 35px), #e8f0d8; }
+.card--luxe i { background: linear-gradient(#c9a86a 0 0) center / 60% 1px no-repeat, linear-gradient(#c9a86a 0 0) center 38px / 30% 1px no-repeat, #15131a; }
+.card--brutal i { background: linear-gradient(#111 0 0) 8px 8px / 48px 46px no-repeat, linear-gradient(#111 0 0) 64px 8px / 100% 8px no-repeat, #ffe600; }
+.card--term i { background: repeating-linear-gradient(transparent 0 9px, #39ff6a 9px 12px, transparent 12px 15px) 10px 6px / 55% 50px no-repeat, #031206; }
+.card--own i { background: repeating-linear-gradient(45deg, color-mix(in srgb, currentColor 22%, transparent) 0 6px, transparent 6px 12px); }
+.mock[data-style="neon"] .mock__s { background-color: #0b0620; color: #f4eaff; }
+.mock[data-style="neon"] .v-cover, .mock[data-style="neon"] .v-block { padding: 14px; border: 1.5px solid var(--b); box-shadow: 0 0 14px var(--b), inset 0 0 14px color-mix(in srgb, var(--a) 40%, transparent); background: #130a2e; color: #fff; }
+.mock[data-style="neon"] h4, .mock[data-style="neon"] .v-cover strong { text-shadow: 0 0 10px var(--a); }
+.mock[data-style="retro"] .mock__s { background-color: #f6ead2; color: #46281a; }
+.mock[data-style="retro"] .v-cover, .mock[data-style="retro"] .v-block { padding: 14px; border: 2px solid #46281a; box-shadow: 5px 5px 0 #46281a; background: #fff6e3; color: #46281a; }
+.mock[data-style="nature"] .mock__s { background-color: #eef2e2; color: #243320; }
+.mock[data-style="nature"] .v-cover, .mock[data-style="nature"] .v-block { padding: 16px; border-radius: 28px 8px; background: #fbfdf5; color: #243320; }
+.mock[data-style="luxe"] .mock__s { background-color: #15131a; color: #eee6d8; }
+.mock[data-style="luxe"] .v-cover, .mock[data-style="luxe"] .v-block { padding: 16px; border: 1px solid #c9a86a; background: transparent; color: #eee6d8; text-align: center; justify-items: center; }
+.mock[data-style="luxe"] h4, .mock[data-style="luxe"] .v-cover strong { font-weight: 300; letter-spacing: .08em; color: #e3c78c; }
+.mock[data-style="brutal"] .mock__s { background-color: #ffe600; color: #111; }
+.mock[data-style="brutal"] .v-cover, .mock[data-style="brutal"] .v-block { padding: 12px; border: 4px solid #111; border-radius: 0; background: #fff; color: #111; }
+.mock[data-style="brutal"] h4, .mock[data-style="brutal"] .v-cover strong { font-weight: 900; text-transform: uppercase; }
+.mock[data-style="term"] .mock__s { background-color: #031206; color: #5dff88; }
+.mock[data-style="term"] .v-cover, .mock[data-style="term"] .v-block { padding: 12px; border: 1px dashed #39ff6a; border-radius: 0; background: transparent; color: #5dff88; }
+.mock[data-style="term"] h4::before, .mock[data-style="term"] .v-cover strong::before { content: "> "; }
+/* фото на весь экран и «фото сверху» должны оставаться фото в любом стиле */
+.mock[data-style][data-hero="photo"] .v-cover { background: linear-gradient(transparent 35%, rgba(0,0,0,.75)), var(--photo); color: #fff; }
+
+/* ---------- узоры фона: мягкие, цветом выбранной палитры ---------- */
+.mock { --ink-a: color-mix(in srgb, var(--a) 26%, transparent); --ink-b: color-mix(in srgb, var(--b) 45%, transparent); }
+.mock[data-bg="grad"] .mock__s { background-image: linear-gradient(165deg, var(--ink-b), transparent 45%, var(--ink-a)); }
+.mock[data-bg="dots"] .mock__s { background-image: radial-gradient(var(--ink-a) 2.5px, transparent 3px); background-size: 18px 18px; }
+.mock[data-bg="grid"] .mock__s { background-image: linear-gradient(var(--ink-a) 1px, transparent 1px), linear-gradient(90deg, var(--ink-a) 1px, transparent 1px); background-size: 24px 24px; }
+.mock[data-bg="lines"] .mock__s { background-image: repeating-linear-gradient(45deg, var(--ink-a) 0 2px, transparent 2px 14px); }
+.mock[data-bg="blobs"] .mock__s { background-image: radial-gradient(circle at 0 12%, var(--ink-b) 0 90px, transparent 91px), radial-gradient(circle at 100% 48%, var(--ink-a) 0 110px, transparent 111px), radial-gradient(circle at 15% 95%, var(--ink-b) 0 100px, transparent 101px); }
+.mock[data-bg="waves"] .mock__s { background-image: radial-gradient(circle at 50% 100%, transparent 15px, var(--ink-a) 16px 18px, transparent 19px), radial-gradient(circle at 50% 0, transparent 15px, var(--ink-a) 16px 18px, transparent 19px); background-size: 34px 36px; background-position: 0 0, 17px 18px; }
+.mock[data-bg="rings"] .mock__s { background-image: repeating-radial-gradient(circle at 100% 0, transparent 0 26px, var(--ink-a) 26px 28px); }
+.mock[data-bg="plus"] .mock__s { background-image: linear-gradient(var(--ink-a) 0 0), linear-gradient(var(--ink-a) 0 0); background-size: 24px 24px; -webkit-mask: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 7v10M7 12h10' stroke='%23888' stroke-opacity='.4' stroke-width='2'/%3E%3C/svg%3E"); }
+.mock[data-bg="diamond"] .mock__s { background-image: linear-gradient(45deg, var(--ink-a) 25%, transparent 25% 75%, var(--ink-a) 75%), linear-gradient(45deg, var(--ink-a) 25%, transparent 25% 75%, var(--ink-a) 75%); background-size: 28px 28px; background-position: 0 0, 14px 14px; opacity: 1; }
+.ic-bg-blobs { background: radial-gradient(circle at 20% 30%, currentColor 0 10px, transparent 11px), radial-gradient(circle at 78% 80%, currentColor 0 15px, transparent 16px); }
+.ic-bg-waves { background: radial-gradient(circle at 50% 100%, transparent 6px, currentColor 7px 8px, transparent 9px) 0 0 / 16px 12px; }
+.ic-bg-rings { background: repeating-radial-gradient(circle at 100% 0, transparent 0 7px, currentColor 7px 9px); }
+.ic-bg-plus { background: linear-gradient(currentColor 0 0) center / 14px 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px 14px no-repeat; }
+.ic-bg-diamond { background: conic-gradient(from 45deg, currentColor 25%, transparent 0 50%, currentColor 0 75%, transparent 0) 0 0 / 17px 17px; }
+.ic-hero-split { background: linear-gradient(currentColor 0 0) 8px 4px / 48px 16px no-repeat, linear-gradient(currentColor 0 0) 8px 25px / 30px 4px no-repeat color-mix(in srgb, currentColor 14%, transparent); }
+.ic-hero-own, .ic-bg-own { background: repeating-linear-gradient(45deg, currentColor 0 3px, transparent 3px 8px); opacity: .5; }
+
+.info { padding: 18px; border: 1px solid var(--line); border-radius: 14px; }
+.info h2 { margin-bottom: 10px; font-size: 17px; }
+.info ul { list-style: none; display: grid; gap: 10px; color: var(--dim); font-size: 14px; }
+.mock__s { background-attachment: local; }
+
+/* стили задают фон и текст переменными, чтобы блоки внутри не пропадали; свои цвета клиента всё равно главнее */
+.mock[data-style="dark"] { --bg: #101016; --fg: #f2f2f6; }
+.mock[data-style="neon"] { --bg: #0b0620; --fg: #f4eaff; }
+.mock[data-style="retro"] { --bg: #f6ead2; --fg: #46281a; }
+.mock[data-style="nature"] { --bg: #eef2e2; --fg: #243320; }
+.mock[data-style="luxe"] { --bg: #15131a; --fg: #eee6d8; }
+.mock[data-style="brutal"] { --bg: #ffe600; --fg: #111111; }
+.mock[data-style="term"] { --bg: #031206; --fg: #5dff88; }
+.mock[data-style] .mock__s { transition: none; }
+.mock[data-style="dark"] .mock__s, .mock[data-style="neon"] .mock__s, .mock[data-style="retro"] .mock__s, .mock[data-style="nature"] .mock__s,
+.mock[data-style="luxe"] .mock__s, .mock[data-style="brutal"] .mock__s, .mock[data-style="term"] .mock__s, .mock[data-style="mag"] .mock__s { background-color: var(--bg); color: var(--fg); }
+.mock[data-style="neon"] .v-cover .v-btn.v-btn, .mock[data-style="retro"] .v-cover .v-btn.v-btn, .mock[data-style="nature"] .v-cover .v-btn.v-btn,
+.mock[data-style="luxe"] .v-cover .v-btn.v-btn, .mock[data-style="brutal"] .v-cover .v-btn.v-btn, .mock[data-style="term"] .v-cover .v-btn.v-btn { background: var(--a); border-color: var(--a); color: #fff; }
+.mock[data-btn="line"] .v-cover .v-btn.v-btn.v-btn { background: transparent; border-color: currentColor; color: inherit; }
+.mock[data-btn="grad"] .v-cover .v-btn.v-btn.v-btn { background: linear-gradient(90deg, var(--a), var(--b)); border-color: transparent; color: #fff; }
+.mock[data-style][data-hero="photo"] .v-cover { min-height: 330px; }
+.mock[data-style][data-hero="photo"] .v-cover .v-btn.v-btn.v-btn { background: #fff; border-color: #fff; color: #111; }
+.mock[data-bg="waves"], .mock[data-bg="diamond"] { --ink-a: color-mix(in srgb, var(--a) 11%, transparent); }
+.mock[data-style="luxe"] .v-block { justify-items: stretch; }

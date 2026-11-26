@@ -1,6 +1,6 @@
 /* ==========================================================================
    LIW v3 · netlify/functions/lead.cjs
-   Принимает заявку (имя, телефон, выбор шаблона/своего сайта) и отправляет
+   Принимает заявку (имя, телефон, выбор типа сайта) и отправляет
    ОДНО сообщение в Telegram. Секреты — только в переменных окружения Netlify:
      TG_TOKEN    — токен бота от @BotFather
      TG_CHAT_ID  — ваш chat id
@@ -18,14 +18,10 @@ const RATE_MAX = 5;
 const TELEGRAM_TIMEOUT_MS = 8000;
 
 const CHOICES = {
-  barber: 'Шаблон: барбершоп',
-  pc: 'Шаблон: ПК-клуб',
-  dental: 'Шаблон: стоматология',
-  coffee: 'Шаблон: кофейня',
-  auto: 'Шаблон: автосервис',
-  beauty: 'Шаблон: салон красоты',
-  fitness: 'Шаблон: фитнес-клуб',
-  custom: 'Собственный сайт (под заказ)'
+  unsure: 'Пока не знает, нужен совет',
+  landing: 'Сайт из одной страницы',
+  multi: 'Сайт из нескольких страниц',
+  app: 'Запись, кабинет или админ-панель'
 };
 
 // Память живёт, пока «тёплый» экземпляр функции: базовая защита от простого спама.
@@ -127,7 +123,7 @@ function buildMessage(lead, date) {
   const wa = whatsappLink(lead.phone);
   return [
     `<b>НОВАЯ ЗАЯВКА — ${brand}</b>`,
-    `<b>Что выбрал:</b> ${escapeHtml(lead.choiceLabel)}`,
+    `<b>Что нужно:</b> ${escapeHtml(lead.choiceLabel)}`,
     `<b>Имя:</b> ${escapeHtml(lead.name)}`,
     `<b>Телефон / WhatsApp:</b>\n${escapeHtml(formatPhone(lead.phone))}` + (wa ? `\n<a href="${wa}">Открыть чат в WhatsApp</a>` : ''),
     `<b>Дата:</b> ${formatDate(date)}`
