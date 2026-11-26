@@ -23,4 +23,5 @@ npm test         # проверка серверной функции (Telegram 
 Файл `.env` (если создаёте для локальных проверок) в репозиторий не попадает.
 
 ## Обновление сайта
-`git add . && git commit -m "что изменил" && git push` — Netlify сам соберёт и опубликует ветку `main`.
+Хостинг: Cloudflare Pages, https://liw-site-ae2.pages.dev (сборка `npm run build`, папка `dist`, заголовки в `public/_headers`).
+`git add . && git commit -m "что изменил" && git push` — Cloudflare сам соберёт и опубликует ветку `main`.
