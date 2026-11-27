@@ -194,6 +194,7 @@ function paint() {
   explain(data);
   countTo(sum);
   // любая кнопка WhatsApp на этой странице несёт весь заказ
+  paintChoices();
   const href = waLink(message(data, sum));
   send.href = href;
   document.querySelectorAll('[data-wa]').forEach((a) => { a.href = href; });
@@ -270,5 +271,59 @@ document.getElementById('close').addEventListener('click', () => preview_(false)
 addEventListener('keydown', (e) => { if (e.key === 'Escape') preview_(false); });
 addEventListener('hashchange', () => { restore(); paint(); });
 
+// ---------- телефон: список настроек, открыт один пункт ----------
+const narrow = matchMedia('(max-width: 900px)');
+const groups = [...form.querySelectorAll('fieldset')];
+function paintChoices() {
+  for (const group of groups) {
+    const chosen = [...group.querySelectorAll('input:checked')].map((i) => (i.name === 'pal' ? t(`pal.${i.value}`) : i.parentElement.querySelector('b')?.textContent)).filter(Boolean);
+    group.querySelector('legend').dataset.value = chosen.length > 2 ? `${chosen.length}` : chosen.join(', ');
+  }
+}
+function toggleGroup(group) {
+  const open = !group.classList.contains('open');
+  for (const other of groups) {
+    other.classList.toggle('open', open && other === group);
+    other.querySelector('legend').setAttribute('aria-expanded', String(open && other === group));
+  }
+  if (!open) return;
+  // раскрытый пункт встаёт сразу под телефон
+  const stage = document.querySelector('.stage').offsetHeight;
+  scrollTo({ top: group.getBoundingClientRect().top + scrollY - stage - 8, behavior: 'smooth' });
+}
+for (const group of groups) {
+  const legend = group.querySelector('legend');
+  legend.tabIndex = 0;
+  legend.setAttribute('role', 'button');
+  legend.setAttribute('aria-expanded', 'false');
+  legend.addEventListener('click', () => { if (narrow.matches) toggleGroup(group); });
+  legend.addEventListener('keydown', (e) => { if (narrow.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleGroup(group); } });
+}
+
+// телефон в предпросмотре масштабируется под высоту экрана
+const fit = () => mock.style.setProperty('--z', Math.min(0.46, Math.max(0.27, (innerHeight * 0.27) / 640)).toFixed(3));
+addEventListener('resize', fit);
+fit();
+
+// телефон можно спрятать, и весь экран остаётся под выбор
+const stageToggle = document.getElementById('stage-toggle');
+stageToggle.addEventListener('click', () => {
+  const hidden = document.body.classList.toggle('no-stage');
+  stageToggle.dataset.i18n = hidden ? 'b.show' : 'b.hide';
+  stageToggle.textContent = t(stageToggle.dataset.i18n);
+});
+
+// на телефоне ссылка на набор уезжает из нижней плашки под список, а кнопка отправки становится короче
+const shareHome = document.getElementById('share').parentElement;
+function place() {
+  const shareButton = document.getElementById('share');
+  if (narrow.matches) form.append(shareButton);
+  else shareHome.insertBefore(shareButton, shareHome.querySelector('button[type="reset"]'));
+  send.dataset.i18n = narrow.matches ? 'b.send.short' : 'b.send';
+  send.textContent = t(send.dataset.i18n);
+}
+narrow.addEventListener('change', place);
+
 restore();
 setupPage(() => { labels(); paint(); });
+place();

@@ -369,3 +369,70 @@ input:focus-visible + span { outline: 2px solid #38e1ff; outline-offset: 2px; }
 
 /* телефон без нижней панели */
 @media (max-width: 900px) { .page-build .device { min-height: 100dvh; } }
+
+/* ================= конструктор на телефоне ================= */
+.stage { display: contents; }
+.stage__hint { display: none; }
+@media (max-width: 900px) {
+  body.page-build:not(.viewing) .builder { gap: 8px; padding: 0 12px 12px; }
+  body.page-build .builder__head h1 { font-size: 26px; }
+  body.page-build .builder__head p { display: none; }
+
+  /* сверху настоящий телефон в рамке, стоит на месте */
+  body.page-build .stage { display: grid; justify-items: center; gap: 6px; order: 1; position: sticky; top: 0; z-index: 7; margin: 0 -12px; padding: 10px 0 8px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  body.page-build:not(.viewing) .mock { display: block; position: relative; top: 0; width: 320px; height: 640px; max-height: none; min-height: 0; zoom: var(--z, .5); padding: 12px; border: 3px solid #4a5260; border-radius: 54px; background: #07080b; box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+  body.page-build:not(.viewing) .mock .mock__s { border-radius: 42px; padding: 52px 16px 18px; }
+  body.page-build .mock::before { content: ""; position: absolute; z-index: 3; left: 50%; top: 24px; width: 96px; height: 26px; translate: -50% 0; border-radius: 99px; background: #07080b; }
+  body.page-build .stage__hint { display: block; font-size: 11px; color: var(--dim); }
+
+  /* вместо вкладок один список */
+  body.page-build .tabs, body.page-build .next { display: none; }
+  body.page-build .builder__opts { display: contents; }
+  body.page-build .tab { display: grid; order: 3; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body.page-build fieldset, body.page-build .tab .name { padding: 0 14px; border-radius: 14px; background: color-mix(in srgb, var(--key) 60%, transparent); animation: none; }
+  body.page-build .tab .name { padding: 12px 14px; font-size: 14px; }
+  body.page-build fieldset legend { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; margin: 0; font-size: 15px; cursor: pointer; }
+  body.page-build fieldset legend::after { content: attr(data-value) "  ▾"; margin-left: auto; max-width: 56%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 13px "IBM Plex Sans", sans-serif; color: var(--dim); }
+  body.page-build fieldset.open { border-color: var(--ink); }
+  body.page-build fieldset.open legend::after { content: "▴"; }
+  body.page-build fieldset > :not(legend) { display: none; }
+  body.page-build fieldset.open > :not(legend) { padding-bottom: 14px; animation: on .3s ease both; }
+  body.page-build fieldset.open > .chips { display: flex; }
+  body.page-build fieldset.open > .cards, body.page-build fieldset.open > .pals { display: grid; }
+  body.page-build fieldset.open > .colorbox { display: grid; }
+  body.page-build .info { order: 3; }
+  body.page-build .reset--m { order: 4; }
+
+  /* внизу только цена и отправка */
+  body.page-build .total { order: 5; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px; margin: 0 -12px -12px; width: auto; border-radius: 18px 18px 0 0; }
+  body.page-build .total div { grid-column: 1; }
+  body.page-build .total output { font-size: 24px; white-space: nowrap; }
+  body.page-build .total .btn { grid-column: 2; grid-row: 1; min-height: 48px; padding: 0 8px; font-size: 13px; text-align: center; }
+  body.page-build .total .view { display: none; }
+  body.page-build .total #share { grid-column: 1 / -1; justify-self: center; }
+
+  /* крупный просмотр */
+  body.viewing .stage { z-index: 90; }
+  body.page-build.viewing .mock { zoom: 1; }
+  body.viewing .stage__hint { visibility: hidden; }
+}
+
+/* больше места под выбор: телефон меньше и прячется, плашка в одну строку */
+.stage__toggle { display: none; }
+@media (max-width: 900px) {
+  body.page-build .stage { padding: 6px 0; }
+  body.page-build:not(.viewing) .mock { border-width: 2px; }
+  body.page-build .stage__toggle { display: block; position: absolute; right: 10px; bottom: 8px; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--key); color: var(--ink); font: 400 12px "IBM Plex Sans", sans-serif; cursor: pointer; }
+  body.page-build.no-stage:not(.viewing) .mock { display: none; }
+  body.page-build.no-stage .stage { justify-items: end; padding: 6px 10px; }
+  body.page-build.no-stage .stage__toggle { position: static; }
+  body.page-build.viewing .stage__toggle { visibility: hidden; }
+
+  body.page-build fieldset legend { min-height: 48px; }
+  body.page-build .total { padding: 8px 12px max(8px, env(safe-area-inset-bottom)); gap: 0 12px; }
+  body.page-build .total div span { font-size: 11px; }
+  body.page-build .total output { font-size: 21px; }
+  body.page-build .total .btn { min-height: 44px; }
+  body.page-build #share { order: 4; align-self: center; min-height: 40px; }
+}
+@media (max-width: 900px) { body.page-build fieldset.open > .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } body.page-build .card span { padding: 5px 5px 8px; border-radius: 12px; } body.page-build .card i { height: 46px; border-radius: 8px; } body.page-build .card b { font-size: 12px; overflow-wrap: anywhere; } body.page-build .chip span { padding: 8px 12px; } }
