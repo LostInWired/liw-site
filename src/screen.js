@@ -252,8 +252,49 @@ function go(n) {
   panels[channel].scrollTop = 0;
   history.replaceState(null, '', HASH[channel] || location.pathname);
   if (box) { morph(0); auto(); }
-  if (innerWidth <= 900) scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  if (phone()) {
+    // на телефоне все каналы идут подряд: прокручиваем к нужному
+    jumping = performance.now() + 900;
+    const y = channel ? panels[channel].getBoundingClientRect().top + scrollY - canvas.clientHeight : 0;
+    scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
+  }
   onChange();
+}
+
+// ---------- телефон: фигура наверху меняется, пока листаешь ----------
+const phone = () => innerWidth <= 900;
+let jumping = 0;
+function follow() {
+  if (!phone() || performance.now() < jumping) return;
+  const line = innerHeight * 0.68;
+  let now = 0;
+  panels.forEach((p, i) => { if (p.getBoundingClientRect().top < line) now = i; });
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) now = panels.length - 1;
+  document.body.classList.toggle('scrolled', scrollY > 40);
+  if (now === channel) return;
+  channel = now;
+  shapeIndex = 0;
+  paint();
+  history.replaceState(null, '', HASH[channel] || location.pathname);
+  if (box) { morph(0); auto(); }
+  onChange();
+}
+addEventListener('scroll', follow, { passive: true });
+
+// в конце каждого раздела кнопка, чтобы было понятно, что есть продолжение
+panels.slice(0, -1).forEach((panel, i) => {
+  const next = document.createElement('button');
+  next.type = 'button';
+  next.className = 'next-ch';
+  next.innerHTML = '<span></span><b></b>';
+  next.addEventListener('click', () => go(i + 1));
+  panel.append(next);
+});
+function paintNext() {
+  panels.slice(0, -1).forEach((panel, i) => {
+    panel.querySelector('.next-ch span').textContent = i ? t('m.next') : t('m.down');
+    panel.querySelector('.next-ch b').textContent = t(NAMES[i + 1]);
+  });
 }
 
 document.querySelectorAll('[data-ch]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.ch))));
@@ -291,7 +332,7 @@ let touch = null;
 addEventListener('touchstart', (e) => {
   const page = document.scrollingElement;
   const p = e.touches[0];
-  touch = e.target.closest('.deck') ? null : { x: p.clientX, y: p.clientY, top: edge(page, -1), bottom: edge(page, 1) };
+  touch = phone() || e.target.closest('.deck') ? null : { x: p.clientX, y: p.clientY, top: edge(page, -1), bottom: edge(page, 1) };
 }, { passive: true });
 addEventListener('touchend', (e) => {
   if (!touch) return;
@@ -315,5 +356,8 @@ addEventListener('resize', () => {
 });
 
 channel = Math.max(0, HASH.indexOf(location.hash));
-setupPage(() => { paint(); if (box) { resize(); onChange(); } });
-document.fonts.load('800 100px "Tektur Variable"', 'LIWВАШСАЙТ').finally(() => { resize(); auto(); requestAnimationFrame(frame); });
+setupPage(() => { paint(); paintNext(); if (box) { resize(); onChange(); } });
+document.fonts.load('800 100px "Tektur Variable"', 'LIWВАШСАЙТ').finally(() => {
+  resize(); auto(); requestAnimationFrame(frame);
+  if (phone() && channel) go(channel);
+});

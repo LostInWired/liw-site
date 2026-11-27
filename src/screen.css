@@ -102,3 +102,43 @@ h3 { font: 600 17px/1.3 "Tektur Variable", sans-serif; }
 
 /* свайп вниз листает каналы, а не обновляет страницу */
 html, body { overscroll-behavior-y: contain; }
+
+/* ================= телефон: обычная прокрутка, без нижней панели ================= */
+.menu-open, .menu-close, .fab, .next-ch { display: none; }
+@media (max-width: 900px) {
+  .device { padding: 0; gap: 0; }
+  .screen { border-radius: 0; box-shadow: none; }
+  .deck, .page-build .deck { display: none; }
+
+  /* верхний «экран» с фигурой стоит на месте, текст уезжает под него */
+  #field { position: sticky; top: 0; z-index: 3; display: block; width: 100%; height: 36vh; height: 36svh; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .panel { display: flex; margin: 0; padding: 36px 20px 20px; min-height: 64vh; min-height: 64svh; justify-content: flex-start; }
+  #p0 { padding-top: 22px; }
+  .panel:last-of-type { padding-bottom: 110px; }
+  .panel + .panel { border-top: 1px solid var(--line); }
+  .glass { position: fixed; border-radius: 0; }
+
+  .next-ch { display: grid; justify-items: center; gap: 2px; margin-top: auto; padding: 16px 0 4px; border: 0; background: none; color: var(--dim); font: 400 13px "IBM Plex Sans", sans-serif; cursor: pointer; }
+  .next-ch b { color: var(--ink); font: 600 17px "Tektur Variable", sans-serif; }
+  .next-ch::after { content: ""; width: 12px; height: 12px; margin-top: 4px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); animation: nudge 1.4s ease-in-out infinite; }
+  #p0 .next-ch { padding-bottom: 76px; }
+
+  .fab { display: flex; gap: 8px; position: fixed; z-index: 20; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .fab .key { min-height: 48px; border-radius: 99px; padding: 0 20px; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+  .menu-open { display: inline-grid; }
+  .page-build .osd .menu-open { min-height: 40px; margin-left: auto; padding: 0 14px; pointer-events: auto; }
+
+  /* меню на весь экран: каналы крупным списком */
+  body.menu { overflow: hidden; }
+  body.menu .deck { display: flex; position: fixed; inset: 0; z-index: 100; flex-direction: row; flex-wrap: wrap; align-content: safe center; justify-content: center; gap: 8px; overflow-y: auto; padding: 70px 24px 30px; background: var(--bg); box-shadow: none; animation: on .3s ease both; }
+  body.menu .menu-close { display: inline-grid; position: absolute; top: 14px; right: 14px; }
+  body.menu .channels { display: grid; order: 0; width: 100%; gap: 8px; overflow: visible; }
+  body.menu .channels .key { min-height: 54px; font-size: 18px; }
+  body.menu .step { display: none; }
+  body.menu .deck__wa { flex: 1 0 100%; min-height: 54px; margin: 0; }
+  body.menu #lang, body.menu #theme, body.menu #sound { flex: 1; font-size: 13px; }
+  body.menu .fab { display: none; }
+}
+@keyframes nudge { 50% { transform: translateY(6px) rotate(45deg); } }
+/* логотип и вкладки «Сайты / Реклама» лежат поверх верхнего экрана */
+@media (max-width: 900px) { .screen > .osd { z-index: 5; } .screen > .static { position: fixed; } }

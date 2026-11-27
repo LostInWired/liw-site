@@ -16,7 +16,35 @@ const root = document.documentElement;
 const load = (key, fallback) => { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } };
 const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* ignore */ } };
 
+// на телефоне нижняя панель спрятана в меню, а вместо неё маленькие кнопки
+function setupMenu() {
+  const make = (tag, cls, key) => { const n = document.createElement(tag); n.className = cls; if (key) n.dataset.i18n = key; return n; };
+  const deck = document.querySelector('.deck');
+  const open = (on) => document.body.classList.toggle('menu', on);
+  const button = make('button', 'key menu-open', 'm.menu');
+  button.type = 'button';
+  button.addEventListener('click', () => open(true));
+  const close = make('button', 'key menu-close', 'm.close');
+  close.type = 'button';
+  deck.prepend(close);
+  deck.addEventListener('click', (e) => { if (e.target.closest('.menu-close, .channels .key')) open(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
+  if (document.body.classList.contains('page-build')) {
+    document.querySelector('.osd').append(button);
+  } else {
+    const fab = make('div', 'fab');
+    const wa = make('a', 'key key--main');
+    wa.textContent = 'WhatsApp';
+    wa.dataset.wa = '';
+    wa.target = '_blank';
+    wa.rel = 'noopener noreferrer';
+    fab.append(button, wa);
+    document.body.append(fab);
+  }
+}
+
 export function setupPage(onChange = () => {}) {
+  setupMenu();
   const paint = () => {
     root.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });

@@ -366,3 +366,6 @@ input:focus-visible + span { outline: 2px solid #38e1ff; outline-offset: 2px; }
 }
 .reset--m { display: none; }
 @media (max-width: 999px) { .reset--m { display: block; order: 4; align-self: center; min-height: 40px; } }
+
+/* телефон без нижней панели */
+@media (max-width: 900px) { .page-build .device { min-height: 100dvh; } }
