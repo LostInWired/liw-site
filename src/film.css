@@ -1,0 +1,31 @@
+@media (max-width: 900px) {
+  #film { position: fixed; inset: 0; width: 100%; height: 100%; }
+  .film__top { position: fixed; z-index: 3; inset: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: max(10px, env(safe-area-inset-top)) 16px 0; }
+  .film__top b { font: 800 22px "Tektur Variable", sans-serif; }
+  .film__progress { width: 100%; height: 3px; background: var(--line); }
+  .film__progress i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+  .film__cards { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; height: 46%; background: linear-gradient(transparent, var(--bg) 24%); pointer-events: none; }
+  .film__cards section { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 12px; padding: 0 22px 84px; text-align: center; visibility: hidden; }
+  .film__cards section > * { opacity: 0; transform: translateY(22px); transition: opacity .35s, transform .5s cubic-bezier(.2,.8,.2,1); }
+  .film__cards section.on { visibility: visible; }
+  .film__cards section.on > * { opacity: 1; transform: none; pointer-events: auto; }
+  .film__cards section.on > :nth-child(2) { transition-delay: .08s; }
+  .film__cards section.on > :nth-child(3) { transition-delay: .16s; }
+  .film h1, .film h2 { font: 800 clamp(28px, 8vw, 44px)/1.08 "Tektur Variable", sans-serif; text-wrap: balance; text-shadow: 0 0 18px var(--bg); }
+  .film p { max-width: 34ch; text-shadow: 0 0 12px var(--bg); }
+  .film__hint { font-size: 15px; }
+  .film__hint::after { content: ""; display: block; width: 12px; height: 12px; margin: 4px auto 0; border: solid var(--ink); border-width: 0 2px 2px 0; rotate: 45deg; animation: film-down 1.3s ease-in-out infinite; }
+  .film__btn { display: grid; place-items: center; min-height: 52px; padding: 0 28px; border: 1px solid var(--dim); border-radius: 99px; background: var(--bg); color: var(--ink); font: 600 16px "Tektur Variable", sans-serif; text-decoration: none; }
+  .film__btn--main { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  /* вопросы выше остальных карточек: фильм под ними приглушён сплошным фоном */
+  .film__cards section:nth-child(8) { top: auto; height: 174%; justify-content: flex-end; gap: 8px; background: linear-gradient(transparent, var(--bg) 22%); overflow: hidden; }
+  .film__faq { width: 100%; max-width: 520px; text-align: left; }
+  .film__faq details { border-bottom: 1px solid var(--line); }
+  .film__faq summary { padding: 11px 0; font-weight: 600; font-size: 16px; cursor: pointer; }
+  .film__faq p { max-width: none; padding-bottom: 10px; color: var(--dim); font-size: 15px; }
+  .film__small { font-size: 13px; color: var(--dim); }
+  .film-end .fab a { display: none; }
+}
+@media (max-width: 900px) and (max-height: 640px) { .film h1, .film h2 { font-size: 26px; } .film p { font-size: 15px; } .film__cards section { gap: 8px; padding-bottom: 74px; } .film__faq summary { padding: 7px 0; font-size: 14px; } .film__faq p { font-size: 13px; } }
+@keyframes film-down { 50% { translate: 0 7px; } }
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) { .film * { animation: none !important; transition: none !important; } }

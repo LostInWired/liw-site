@@ -142,3 +142,11 @@ html, body { overscroll-behavior-y: contain; }
 @keyframes nudge { 50% { transform: translateY(6px) rotate(45deg); } }
 /* логотип и вкладки «Сайты / Реклама» лежат поверх верхнего экрана */
 @media (max-width: 900px) { .screen > .osd { z-index: 5; } .screen > .static { position: fixed; } }
+
+/* главная: на телефоне фильм, на компьютере «устройство» */
+.film { display: none; }
+@media (max-width: 900px) {
+  .film { display: block; }
+  .home .screen { display: none; }
+  .home .device { display: block; height: 0; min-height: 0; padding: 0; }
+}
