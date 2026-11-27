@@ -213,6 +213,29 @@ function go(scene, smooth = true) {
 document.querySelectorAll('[data-ch]').forEach((b) => b.addEventListener('click', () => setTimeout(() => go(CHANNELS[b.dataset.ch]), 30)));
 addEventListener('hashchange', () => { const n = HASH.indexOf(location.hash); if (n >= 0) go(CHANNELS[n]); });
 
+// вопросы раскрываются и закрываются плавно, открыт всегда только один
+const questions = [...document.querySelectorAll('.film__faq details')];
+function slide(item, open) {
+  const answer = item.querySelector('p');
+  item.classList.toggle('open', open);
+  answer.getAnimations().forEach((a) => a.cancel());
+  if (open) item.open = true;
+  if (!item.open) return;
+  if (calm) { item.open = open; return; }
+  const full = { height: `${answer.scrollHeight}px`, opacity: 1, paddingBottom: '10px' };
+  const none = { height: '0px', opacity: 0, paddingBottom: '0px' };
+  const motion = answer.animate(open ? [none, full] : [full, none], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)', fill: open ? 'none' : 'forwards' });
+  if (!open) motion.onfinish = () => { item.open = false; motion.cancel(); };
+}
+for (const item of questions) {
+  item.querySelector('summary').addEventListener('click', (e) => {
+    e.preventDefault();
+    const open = !item.classList.contains('open');
+    for (const other of questions) if (other !== item && other.classList.contains('open')) slide(other, false);
+    slide(item, open);
+  });
+}
+
 let width = innerWidth;
 addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; resize(); } });
 let ready = false;

@@ -150,3 +150,6 @@ html, body { overscroll-behavior-y: contain; }
   .home .screen { display: none; }
   .home .device { display: block; height: 0; min-height: 0; padding: 0; }
 }
+
+/* без синей вспышки при нажатии пальцем */
+html { -webkit-tap-highlight-color: transparent; }

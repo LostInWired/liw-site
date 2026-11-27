@@ -29,3 +29,12 @@
 @media (max-width: 900px) and (max-height: 640px) { .film h1, .film h2 { font-size: 26px; } .film p { font-size: 15px; } .film__cards section { gap: 8px; padding-bottom: 74px; } .film__faq summary { padding: 7px 0; font-size: 14px; } .film__faq p { font-size: 13px; } }
 @keyframes film-down { 50% { translate: 0 7px; } }
 @media (max-width: 900px) and (prefers-reduced-motion: reduce) { .film * { animation: none !important; transition: none !important; } }
+@media (max-width: 900px) {
+  .film__faq summary { display: flex; align-items: center; gap: 10px; list-style: none; user-select: none; -webkit-user-select: none; }
+  .film__faq summary::-webkit-details-marker { display: none; }
+  .film__faq summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-left: auto; border: solid var(--dim); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate .32s; }
+  .film__faq details.open summary::after { rotate: 225deg; }
+  .film__faq p { overflow: hidden; }
+  .film__faq summary:focus:not(:focus-visible) { outline: none; }
+  .film__faq summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+}
