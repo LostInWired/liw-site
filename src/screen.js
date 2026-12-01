@@ -50,17 +50,12 @@ const SHAPES = {
     r(0.36, 0.04, 0.28, 0.018); r(0.1, 0.11, 0.8, 0.26); r(0.1, 0.42, 0.62, 0.035); r(0.1, 0.49, 0.48, 0.022);
     r(0.1, 0.56, 0.37, 0.16); r(0.53, 0.56, 0.37, 0.16); r(0.1, 0.8, 0.8, 0.075);
   },
-  // ценник со знаком тенге
-  tag: (c, w, h) => {
-    const s = Math.min(w, h) * 0.86;
-    c.translate(w / 2, h / 2); c.rotate(-0.32);
-    c.lineWidth = s * 0.05; c.lineJoin = 'round';
-    c.beginPath();
-    c.moveTo(-s * 0.5, 0); c.lineTo(-s * 0.24, -s * 0.31); c.lineTo(s * 0.46, -s * 0.31);
-    c.lineTo(s * 0.46, s * 0.31); c.lineTo(-s * 0.24, s * 0.31); c.closePath(); c.stroke();
-    c.beginPath(); c.arc(-s * 0.27, 0, s * 0.055, 0, 7); c.stroke();
-    const bar = (x, y, bw, bh) => c.fillRect(s * x, s * y, s * bw, s * bh);
-    bar(-0.06, -0.2, 0.4, 0.065); bar(-0.06, -0.08, 0.4, 0.065); bar(0.1, -0.08, 0.08, 0.3);
+  // галочка в круге: этапы работы
+  check: (c, w, h) => {
+    const r = Math.min(w, h) * 0.42;
+    c.translate(w / 2, h / 2); c.lineCap = c.lineJoin = 'round';
+    c.lineWidth = r * 0.1; c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke();
+    c.lineWidth = r * 0.22; c.beginPath(); c.moveTo(-r * 0.46, 0); c.lineTo(-r * 0.12, r * 0.34); c.lineTo(r * 0.5, -r * 0.32); c.stroke();
   },
   // шестерёнка: проект под свою задачу
   gear: (c, w, h) => {
@@ -97,7 +92,7 @@ const SHAPES = {
 const sequence = () => [
   [['word', 'LIW'], ['phone'], ['word', t('shape')], ['globe']],
   [['phone']],
-  [['tag']],
+  [['check']],
   [['gear']],
   [['chat']],
 ][channel];

@@ -67,11 +67,12 @@ const SCENES = [
       box(x + h, y + h * 0.58, w * 0.34, h * 0.14, 3, i === 3 ? 60 : 170);
     }
   },
-  (k, t, cx, cy, s) => { // объёмный знак тенге крутится
+  (k, t, cx, cy, s) => { // объёмная галочка покачивается
     const turn = Math.sin(t * 0.7) * 0.9, flat = Math.cos(turn);
     for (let d = 10; d >= 0; d--) {
       g.save(); g.translate(cx + Math.sin(turn) * d * CW * 0.55, cy); g.scale(Math.max(0.08, Math.abs(flat)), 1);
-      word('₸', 0, 0, s * 1.15, d ? 55 : 255);
+      g.strokeStyle = grey(d ? 55 : 255); g.lineWidth = s * 0.17; g.lineCap = g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(-s * 0.38, 0); g.lineTo(-s * 0.1, s * 0.28); g.lineTo(s * 0.4, -s * 0.26); g.stroke();
       g.restore();
     }
   },
@@ -240,7 +241,7 @@ let width = innerWidth;
 addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; resize(); } });
 let ready = false;
 setupPage(() => { if (ready) resize(); });   // смена языка или темы
-document.fonts.load('900 100px "Tektur Variable"', 'LIW₸').finally(() => {
+document.fonts.load('900 100px "Tektur Variable"', 'LIW').finally(() => {
   resize(); ready = true;
   const n = HASH.indexOf(location.hash);
   if (n > 0) go(CHANNELS[n], false);
